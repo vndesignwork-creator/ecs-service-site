@@ -9,6 +9,8 @@
 
   const stage = section.querySelector(".xplode-stage");
   const intro = section.querySelector(".xplode-intro .hero-content");
+  // Blocos de texto do início: as peças que passem por cima ficam quase invisíveis
+  const textBlocks = intro ? [...intro.children] : [];
   const outro = section.querySelector(".outro-content");
   const ghost = section.querySelector(".xplode-ghost");
   const bar = section.querySelector(".xplode-progress .bar i");
@@ -120,8 +122,30 @@
         opacity *= 1 - lock;
         bright = 1 + Math.sin(lock * Math.PI) * 0.9;
       }
-      el.style.opacity = opacity.toFixed(3);
+      el._op = opacity;
       el.style.filter = `blur(${blur.toFixed(1)}px) brightness(${bright.toFixed(2)}) drop-shadow(0 ${(30 * scale).toFixed(0)}px ${(40 * scale).toFixed(0)}px rgba(0,0,0,.55))`;
+    });
+
+    // Legibilidade: enquanto o texto inicial está visível, as peças que o
+    // cruzam ficam transparentes (leituras feitas depois de todas as escritas)
+    const introVis = 1 - easeInOut(range(p, 0.04, 0.2));
+    const boxes = introVis > 0.01
+      ? textBlocks.map((b) => b.getBoundingClientRect()).filter((r) => r.width && r.height)
+      : [];
+    parts.forEach(({ el }) => {
+      let op = el._op;
+      if (boxes.length) {
+        const r = el.getBoundingClientRect();
+        const area = Math.max(1, r.width * r.height);
+        let cover = 0;
+        boxes.forEach((b) => {
+          const w = Math.min(r.right, b.right + 16) - Math.max(r.left, b.left - 16);
+          const h = Math.min(r.bottom, b.bottom + 12) - Math.max(r.top, b.top - 12);
+          if (w > 0 && h > 0) cover += (w * h) / area;
+        });
+        op *= 1 - 0.88 * clamp(cover * 2.5) * introVis;
+      }
+      el.style.opacity = op.toFixed(3);
     });
 
     // Palco: abre espaço para o texto final (direita no desktop, acima no telemóvel)
