@@ -182,20 +182,11 @@
     $(".cursor-glow")?.remove();
   }
 
-  /* ---------- Transição entre páginas ---------- */
-  const veil = $(".page-transition");
-  $$("a[href]").forEach((a) => {
-    const href = a.getAttribute("href");
-    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || a.target === "_blank") return;
-    if (/^https?:/i.test(href)) return;
-    a.addEventListener("click", (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || reduceMotion || !veil) return;
-      e.preventDefault();
-      veil.classList.add("is-leaving");
-      setTimeout(() => (window.location.href = href), 380);
-    });
-  });
-  window.addEventListener("pageshow", (e) => { if (e.persisted) veil?.classList.remove("is-leaving"); });
+  /* Transição entre páginas: nativa do browser (View Transitions, no CSS) */
+  // Se o browser saltar a transição (ex.: separador em segundo plano), não deixar erros na consola
+  const quiet = (vt) => { vt?.ready?.catch(() => {}); vt?.finished?.catch(() => {}); vt?.updateCallbackDone?.catch(() => {}); };
+  window.addEventListener("pagereveal", (e) => quiet(e.viewTransition));
+  window.addEventListener("pageswap", (e) => quiet(e.viewTransition));
 
   /* ---------- Estado aberto/fechado (horário) ---------- */
   $$("[data-open-status]").forEach((el) => {

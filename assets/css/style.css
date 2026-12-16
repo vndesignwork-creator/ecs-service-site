@@ -1763,3 +1763,16 @@ a[href^="tel:"] { white-space: nowrap; }
 .hero h1 .line > span { transform: none; animation: none; }
 .hero-canvas canvas { opacity: 0; transition: opacity 1.2s var(--ease); }
 .hero-canvas canvas.is-ready { opacity: 1; }
+
+/* ---------- Transição entre páginas (nativa) ----------
+   Cruzamento suave feito pelo browser, sem cortina nem atraso no clique.
+   O header mantém-se no lugar durante a troca. */
+@view-transition { navigation: auto; }
+.page-transition { display: none; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.28s; animation-timing-function: ease; }
+::view-transition-group(site-header) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
