@@ -34,13 +34,15 @@
       const r = themeBtn.getBoundingClientRect();
       const x = r.left + r.width / 2, y = r.top + r.height / 2;
       const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add("vt-theme");
       const vt = document.startViewTransition(() => setTheme(next));
+      vt.finished.finally(() => root.classList.remove("vt-theme")).catch(() => {});
       vt.ready.then(() => {
         root.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
           { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
         );
-      });
+      }).catch(() => {});
     } else {
       root.classList.add("theme-anim");
       setTheme(next);

@@ -1427,8 +1427,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .theme-anim *::after {
   transition: background-color 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease), fill 0.45s, stroke 0.45s !important;
 }
-::view-transition-old(root),
-::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Só na troca de tema (revelação circular); não afeta a troca de página */
+:root.vt-theme::view-transition-old(root),
+:root.vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* Botão de tema */
 .theme-toggle {
@@ -1770,8 +1771,9 @@ a[href^="tel:"] { white-space: nowrap; }
 @view-transition { navigation: auto; }
 .page-transition { display: none; }
 .site-header { view-transition-name: site-header; }
+html { background: var(--bg); }
 ::view-transition-old(root),
-::view-transition-new(root) { animation-duration: 0.28s; animation-timing-function: ease; }
+::view-transition-new(root) { animation-duration: 0.25s; animation-timing-function: ease; }
 ::view-transition-group(site-header) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
