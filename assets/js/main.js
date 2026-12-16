@@ -68,18 +68,22 @@
 
   /* ---------- Menu móvel ---------- */
   const toggle = $(".nav-toggle");
-  const closeNav = () => {
-    document.body.classList.remove("nav-open");
-    toggle?.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
+  const mobileMenu = $("#menu-movel");
+  const toggleLabel = toggle?.querySelector(".visually-hidden");
+  const isOpen = () => document.body.classList.contains("nav-open");
+  const setNav = (open) => {
+    document.body.classList.toggle("nav-open", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    if (toggleLabel) toggleLabel.textContent = open ? "Fechar menu" : "Abrir menu";
+    if (mobileMenu) mobileMenu.inert = !open;
+    document.documentElement.style.overflow = open ? "hidden" : "";
   };
-  toggle?.addEventListener("click", () => {
-    const open = document.body.classList.toggle("nav-open");
-    toggle.setAttribute("aria-expanded", String(open));
-    document.body.style.overflow = open ? "hidden" : "";
+  toggle?.addEventListener("click", () => setNav(!isOpen()));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen()) { setNav(false); toggle?.focus(); }
   });
-  document.addEventListener("keydown", (e) => e.key === "Escape" && closeNav());
-  $$(".nav-links a").forEach((a) => a.addEventListener("click", closeNav));
+  $$("#menu-movel a").forEach((a) => a.addEventListener("click", () => isOpen() && setNav(false)));
+  matchMedia("(min-width: 901px)").addEventListener("change", (e) => e.matches && isOpen() && setNav(false));
 
   /* ---------- Revelar ao entrar no ecrã ---------- */
   const revealEls = $$(".reveal");
