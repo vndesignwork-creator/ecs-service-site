@@ -239,8 +239,9 @@
       }
       evs.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true }); });
       /* Depois da 1.ª interação na visita, as páginas seguintes carregam o 3D logo */
-      var seen = false;
-      try { seen = sessionStorage.getItem("ecs-3d") === "1"; } catch (e) {}
+      /* Nas páginas interiores (hero leve) o 3D carrega sempre logo a seguir ao load */
+      var seen = !document.querySelector('[data-scene="hero"]');
+      try { seen = seen || sessionStorage.getItem("ecs-3d") === "1"; } catch (e) {}
       if (seen) {
         if (document.readyState === "complete") go();
         else addEventListener("load", go);
