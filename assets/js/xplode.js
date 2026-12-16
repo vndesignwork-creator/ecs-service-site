@@ -207,6 +207,8 @@
     if (cue) cue.style.opacity = (1 - range(p, 0, 0.05)).toFixed(3);
     if (bar) bar.style.transform = `scaleY(${p.toFixed(4)})`;
 
+    // Peças só aparecem depois do 1.º frame já posicionado (evita ver a placa montada)
+    if (!section.classList.contains("is-live")) section.classList.add("is-live");
     requestAnimationFrame(render);
   };
   requestAnimationFrame(render);

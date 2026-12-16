@@ -1778,3 +1778,6 @@ html { background: var(--bg); }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* Hero: peças escondidas até o JS as colocar na posição inicial */
+.xplode:not(.is-live) .xplode-stage .part { visibility: hidden; }
