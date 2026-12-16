@@ -348,7 +348,10 @@ function init(container) {
     renderer.render(scene, camera);
     if (!reduceMotion || elapsed === 0) requestAnimationFrame(render);
   };
-  render();
+  // Compila os shaders em segundo plano (quando suportado) antes do 1.º frame
+  const start = () => { clock.getDelta(); render(); };
+  if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(start, start);
+  else start();
 }
 
 document.querySelectorAll("[data-scene]").forEach(init);

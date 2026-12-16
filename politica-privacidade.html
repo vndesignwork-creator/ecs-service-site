@@ -213,16 +213,20 @@
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
   <script>
-    /* Three.js só depois de a página aparecer: não atrasa o primeiro ecrã */
-    addEventListener("load", function () {
-      var go = function () {
+    /* Three.js só na primeira interação (scroll, toque, rato ou teclado):
+       o primeiro ecrã fica pronto sem esperar pelo 3D */
+    (function () {
+      var done = false, evs = ["scroll", "wheel", "pointermove", "pointerdown", "touchstart", "keydown"];
+      function go() {
+        if (done) return; done = true;
+        evs.forEach(function (e) { removeEventListener(e, go, true); });
         var s = document.createElement("script");
         s.type = "module";
-        s.src = "assets/js/scene.js?v=14";
+        s.src = "assets/js/scene.js?v=15";
         document.body.appendChild(s);
-      };
-      "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200);
-    });
+      }
+      evs.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true }); });
+    })();
   </script>
 </body>
 </html>

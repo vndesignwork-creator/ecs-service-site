@@ -54,7 +54,7 @@
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const lerp = (a, b, t) => a + (b - a) * t;
 
-  let target = 0, progress = 0;
+  let target = 0, progress = 0, lastMeasure = -1e9;
   let mx = 0, my = 0, tmx = 0, tmy = 0;
   let vw = innerWidth, vh = innerHeight, stageH = stage.offsetHeight;
 
@@ -131,18 +131,24 @@
         bright = 1 + Math.sin(lock * Math.PI) * 0.9;
       }
       el._op = opacity;
-      el.style.filter = `blur(${blur.toFixed(1)}px) brightness(${bright.toFixed(2)}) drop-shadow(0 ${(30 * scale).toFixed(0)}px ${(40 * scale).toFixed(0)}px rgba(0,0,0,.55))`;
+      // Filtros são caros: só reescrever quando mudam de facto
+      const filt = `blur(${blur.toFixed(1)}px) brightness(${bright.toFixed(2)}) drop-shadow(0 ${(30 * scale).toFixed(0)}px ${(40 * scale).toFixed(0)}px rgba(0,0,0,.55))`;
+      if (filt !== el._filt) { el.style.filter = filt; el._filt = filt; }
     });
 
     // Legibilidade: enquanto o texto inicial está visível, as peças que o
     // cruzam ficam transparentes (leituras feitas depois de todas as escritas)
     const introVis = 1 - easeInOut(range(p, 0.04, 0.2));
-    const boxes = introVis > 0.01
+    // Medir sobreposições no máximo ~8x por segundo (as medições forçam layout)
+    const measureNow = introVis > 0.01 && time - lastMeasure > 120;
+    if (measureNow) lastMeasure = time;
+    const boxes = measureNow
       ? textBlocks.map((b) => b.getBoundingClientRect()).filter((r) => r.width && r.height)
-      : [];
+      : null;
     parts.forEach(({ el }) => {
       let op = el._op;
-      if (boxes.length) {
+      if (introVis <= 0.01) el._cover = 0;
+      else if (boxes) {
         const r = el.getBoundingClientRect();
         const area = Math.max(1, r.width * r.height);
         let cover = 0;
@@ -151,9 +157,11 @@
           const h = Math.min(r.bottom, b.bottom + 12) - Math.max(r.top, b.top - 12);
           if (w > 0 && h > 0) cover += (w * h) / area;
         });
-        op *= 1 - 0.88 * clamp(cover * 2.5) * introVis;
+        el._cover = clamp(cover * 2.5);
       }
-      el.style.opacity = op.toFixed(3);
+      op *= 1 - 0.88 * (el._cover || 0) * introVis;
+      const os = op.toFixed(2);
+      if (os !== el._os) { el.style.opacity = os; el._os = os; }
     });
 
     // Palco: abre espaço para o texto final (direita no desktop, acima no telemóvel)

@@ -388,21 +388,25 @@
   <button class="to-top" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
   <script src="assets/js/main.js?v=14" defer></script>
-  <script src="assets/js/xplode.js?v=14" defer></script>
+  <script src="assets/js/xplode.js?v=15" defer></script>
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
   <script>
-    /* Three.js só depois de a página aparecer: não atrasa o primeiro ecrã */
-    addEventListener("load", function () {
-      var go = function () {
+    /* Three.js só na primeira interação (scroll, toque, rato ou teclado):
+       o primeiro ecrã fica pronto sem esperar pelo 3D */
+    (function () {
+      var done = false, evs = ["scroll", "wheel", "pointermove", "pointerdown", "touchstart", "keydown"];
+      function go() {
+        if (done) return; done = true;
+        evs.forEach(function (e) { removeEventListener(e, go, true); });
         var s = document.createElement("script");
         s.type = "module";
-        s.src = "assets/js/scene.js?v=14";
+        s.src = "assets/js/scene.js?v=15";
         document.body.appendChild(s);
-      };
-      "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200);
-    });
+      }
+      evs.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true }); });
+    })();
   </script>
 </body>
 </html>
