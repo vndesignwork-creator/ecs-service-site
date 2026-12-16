@@ -1771,7 +1771,6 @@ a[href^="tel:"] { white-space: nowrap; }
 @view-transition { navigation: auto; }
 .page-transition { display: none; }
 .site-header { view-transition-name: site-header; }
-html { background: var(--bg); }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 0.25s; animation-timing-function: ease; }
 ::view-transition-group(site-header) { animation: none; }
@@ -1781,3 +1780,6 @@ html { background: var(--bg); }
 
 /* Hero: peças escondidas até o JS as colocar na posição inicial */
 .xplode:not(.is-live) .xplode-stage .part { visibility: hidden; }
+
+/* O canvas 3D (z-index:-1) fica dentro do próprio hero, nunca atrás do fundo da página */
+.page-hero { isolation: isolate; }
