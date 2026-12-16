@@ -1725,3 +1725,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   .xplode-intro .hero-badges { display: none; }
   .xplode-intro .lead { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
+
+/* Rodapé no telemóvel: Navegação e Serviços lado a lado */
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 40px; }
+  .footer-about,
+  .footer-grid > :last-child { grid-column: 1 / -1; }
+  .footer-grid ul { gap: 12px; }
+  .footer-grid li { overflow-wrap: anywhere; }
+}
