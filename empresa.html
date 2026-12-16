@@ -42,10 +42,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","ElectronicsStore"],"@id":"https://vndesignwork-creator.github.io/ecs-service-site/#empresa","name":"ECS Service","alternateName":"ECS","description":"Assistência técnica de eletrónica de TV, vídeo e áudio e distribuidor oficial de peças, com reparação ao nível do componente. Loja em Alfornelos, Amadora, desde 1977.","slogan":"Venha conhecer-nos, servimos qualidade!","url":"https://vndesignwork-creator.github.io/ecs-service-site/","logo":"https://vndesignwork-creator.github.io/ecs-service-site/assets/img/brand/logo-ecs-service.png","image":["https://vndesignwork-creator.github.io/ecs-service-site/assets/img/fotos/loja.jpg","https://vndesignwork-creator.github.io/ecs-service-site/assets/img/fotos/oficina.jpg","https://vndesignwork-creator.github.io/ecs-service-site/assets/img/og-image.jpg"],"telephone":"+351 21 474 78 40","email":"geral@ecs.com.pt","foundingDate":"1977","address":{"@type":"PostalAddress","streetAddress":"Rua Capitães de Abril, n.º 9, Loja A","postalCode":"2650-352","addressLocality":"Alfornelos","addressRegion":"Amadora","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":38.7615196,"longitude":-9.2069936},"hasMap":"https://www.google.com/maps?q=38.7615196,-9.2069936","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"18:00"}],"areaServed":[{"@type":"City","name":"Amadora"},{"@type":"City","name":"Lisboa"}],"sameAs":["https://www.facebook.com/ECS.Service/","https://www.instagram.com/ecs_service/"],"knowsAbout":["Reparação de televisores","Reparação de monitores","Reparação de equipamentos de áudio e vídeo","Reparação ao nível do componente","Peças e acessórios para TV","Monitores profissionais","Videowalls","Suportes para TV","Soluções audiovisuais para eventos"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Serviços ECS Service","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Reparação de eletrónica ao nível do componente","description":"Reparação de televisores, monitores e equipamentos de vídeo e áudio, substituindo apenas o componente avariado sempre que possível.","url":"https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#reparacao"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Instalação de equipamentos domésticos","description":"Instalação de televisores e equipamentos domésticos, com formação orientada ao utilizador.","url":"https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#instalacao"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Instalação de monitores profissionais","description":"Projetos, instalação, manutenção, extensões de garantia, formação e suporte técnico de monitores profissionais e videowalls.","url":"https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#monitores"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Soluções audiovisuais para eventos","description":"Planeamento, logística, montagem e apoio técnico em eventos, num serviço chave na mão.","url":"https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#eventos"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Venda de peças e acessórios","description":"Peças e acessórios originais, extensões de garantia, flight cases e suportes para TV e monitores profissionais.","url":"https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#venda"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Produção de suportes à medida","description":"Suportes ECS Service de 22 a 110 polegadas, Premium ou Lowcost, de chão, autónomos ou em videowall suspenso no teto.","url":"https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#producao"}}]}}</script>
   <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.min.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
@@ -111,8 +110,8 @@
       <div class="container inner">
         <nav class="breadcrumbs reveal" aria-label="Localização"><a href="index.html">Início</a><span aria-hidden="true">/</span><span>Empresa</span></nav>
         <span class="eyebrow reveal" style="--d:.05s">A nossa história</span>
-        <h1 class="reveal" style="--d:.1s">Venha conhecer-nos. <span class="grad-text">Servimos qualidade.</span></h1>
-        <p class="lead reveal" style="--d:.2s">Desde 1977 ao serviço de quem confia na eletrónica para trabalhar, comunicar e se divertir.</p>
+        <h1>Venha conhecer-nos. <span class="grad-text">Servimos qualidade.</span></h1>
+        <p class="lead">Desde 1977 ao serviço de quem confia na eletrónica para trabalhar, comunicar e se divertir.</p>
       </div>
     </section>
 
@@ -324,10 +323,21 @@
 
   <button class="to-top" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-  <script src="assets/js/main.js?v=12" defer></script>
+  <script src="assets/js/main.js?v=14" defer></script>
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
-  <script type="module" src="assets/js/scene.js?v=12"></script>
+  <script>
+    /* Three.js só depois de a página aparecer: não atrasa o primeiro ecrã */
+    addEventListener("load", function () {
+      var go = function () {
+        var s = document.createElement("script");
+        s.type = "module";
+        s.src = "assets/js/scene.js?v=14";
+        document.body.appendChild(s);
+      };
+      "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200);
+    });
+  </script>
 </body>
 </html>

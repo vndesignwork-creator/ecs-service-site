@@ -40,10 +40,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://vndesignwork-creator.github.io/ecs-service-site/"},{"@type":"ListItem","position":2,"name":"Parceiros","item":"https://vndesignwork-creator.github.io/ecs-service-site/parceiros.html"}]}</script>
   <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.min.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
@@ -109,8 +108,8 @@
       <div class="container inner">
         <nav class="breadcrumbs reveal" aria-label="Localização"><a href="index.html">Início</a><span aria-hidden="true">/</span><span>Parceiros</span></nav>
         <span class="eyebrow reveal" style="--d:.05s">Parcerias</span>
-        <h1 class="reveal" style="--d:.1s">Os nossos <span class="grad-text">parceiros</span>.</h1>
-        <p class="lead reveal" style="--d:.2s">Trabalhamos lado a lado com marcas e empresas de referência para garantir peças originais, conhecimento técnico atualizado e soluções de confiança.</p>
+        <h1>Os nossos <span class="grad-text">parceiros</span>.</h1>
+        <p class="lead">Trabalhamos lado a lado com marcas e empresas de referência para garantir peças originais, conhecimento técnico atualizado e soluções de confiança.</p>
       </div>
     </section>
 
@@ -208,10 +207,21 @@
 
   <button class="to-top" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-  <script src="assets/js/main.js?v=12" defer></script>
+  <script src="assets/js/main.js?v=14" defer></script>
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
-  <script type="module" src="assets/js/scene.js?v=12"></script>
+  <script>
+    /* Three.js só depois de a página aparecer: não atrasa o primeiro ecrã */
+    addEventListener("load", function () {
+      var go = function () {
+        var s = document.createElement("script");
+        s.type = "module";
+        s.src = "assets/js/scene.js?v=14";
+        document.body.appendChild(s);
+      };
+      "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200);
+    });
+  </script>
 </body>
 </html>

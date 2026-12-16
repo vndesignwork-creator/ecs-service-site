@@ -57,17 +57,20 @@ function buildTraces(count, size, rnd) {
 function init(container) {
   const variant = container.dataset.scene || "hero";
   const isHero = variant === "hero";
+  // Telemóvel / ecrã tátil: menos geometria, sem antialias e resolução limitada
+  const lite = window.innerWidth < 900 || matchMedia("(pointer: coarse)").matches;
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: lite ? "low-power" : "high-performance" });
   } catch (e) {
     container.classList.add("no-webgl");
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, lite ? 1.25 : 1.75));
   renderer.setClearColor(0x000000, 0);
   container.appendChild(renderer.domElement);
+  requestAnimationFrame(() => requestAnimationFrame(() => renderer.domElement.classList.add("is-ready")));
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x07090f, isHero ? 0.055 : 0.07);
@@ -83,7 +86,7 @@ function init(container) {
 
   /* --- Pistas de circuito com impulsos (shader) --- */
   const size = isHero ? 34 : 30;
-  const t = buildTraces(isHero ? 240 : 160, size, rnd);
+  const t = buildTraces(Math.round((isHero ? 240 : 160) * (lite ? 0.55 : 1)), size, rnd);
   const traceGeo = new THREE.BufferGeometry();
   traceGeo.setAttribute("position", new THREE.Float32BufferAttribute(t.positions, 3));
   traceGeo.setAttribute("aDist", new THREE.Float32BufferAttribute(t.dists, 1));
@@ -300,14 +303,18 @@ function init(container) {
   }, { passive: true });
 
   let visible = true;
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(container);
+  let running = true;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !running) { running = true; clock.getDelta(); requestAnimationFrame(render); }
+  }).observe(container);
 
   const clock = new THREE.Clock();
   let elapsed = 0;
 
   const render = () => {
     const dt = Math.min(clock.getDelta(), 0.05);
-    if (!visible) { requestAnimationFrame(render); return; }
+    if (!visible) { running = false; return; }
     elapsed += reduceMotion ? 0 : dt;
 
     mouse.x += (mouse.tx - mouse.x) * 0.05;

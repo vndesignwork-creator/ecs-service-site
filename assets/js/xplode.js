@@ -78,7 +78,15 @@
   }, { passive: true });
   measure();
 
+  // Só anima enquanto o hero está no ecrã
+  let inView = true, looping = true;
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    if (inView && !looping) { looping = true; requestAnimationFrame(render); }
+  }).observe(section);
+
   const render = (time) => {
+    if (!inView) { looping = false; return; }
     const t = time / 1000;
     progress = reduce ? 1 : lerp(progress, target, 0.09);
     mx = lerp(mx, tmx, 0.06);

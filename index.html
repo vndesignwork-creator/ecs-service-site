@@ -42,10 +42,9 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que equipamentos repara a ECS Service?","acceptedAnswer":{"@type":"Answer","text":"Reparamos televisores, monitores (incluindo monitores profissionais) e equipamentos de vídeo e de áudio. Fazemos o diagnóstico e a reparação na nossa oficina em Alfornelos, Amadora."}},{"@type":"Question","name":"O que significa reparar ao nível do componente?","acceptedAnswer":{"@type":"Answer","text":"Significa que, sempre que possível, identificamos e substituímos apenas o componente avariado, em vez de trocar a placa ou o módulo completo. Assim, a reparação fica mais económica e o equipamento dura mais tempo."}},{"@type":"Question","name":"Recebo um orçamento antes da reparação?","acceptedAnswer":{"@type":"Answer","text":"Sim. Depois do diagnóstico apresentamos um orçamento claro, e só avançamos com a reparação com a sua aprovação."}},{"@type":"Question","name":"Onde fica a loja e como chegar?","acceptedAnswer":{"@type":"Answer","text":"A loja fica na Rua Capitães de Abril, n.º 9, Loja A, 2650-352 Alfornelos (Amadora). Está a cerca de 100 metros da estação de metro de Alfornelos (Linha Azul), na rua da esquadra da PSP e da Junta de Freguesia."}},{"@type":"Question","name":"Qual é o horário de funcionamento?","acceptedAnswer":{"@type":"Answer","text":"Estamos abertos nos dias úteis, das 9h00 às 13h00 e das 14h00 às 18h00. Aos sábados, domingos e feriados a loja está encerrada."}},{"@type":"Question","name":"A ECS Service vende peças e acessórios?","acceptedAnswer":{"@type":"Answer","text":"Sim. Somos distribuidor oficial de peças e vendemos peças e acessórios originais, extensões de garantia, flight cases e suportes para televisores e monitores profissionais."}},{"@type":"Question","name":"Fazem instalação de televisores e outros equipamentos?","acceptedAnswer":{"@type":"Answer","text":"Sim. Instalamos equipamentos domésticos e fazemos uma formação orientada ao utilizador, para que tire o máximo partido de todas as funcionalidades."}},{"@type":"Question","name":"Trabalham com empresas e eventos?","acceptedAnswer":{"@type":"Answer","text":"Sim. Fazemos projetos, instalação, manutenção e suporte técnico de monitores profissionais e videowalls. Também implementamos soluções audiovisuais para eventos, do planeamento à montagem, num serviço chave na mão."}},{"@type":"Question","name":"Que suportes produzem à medida?","acceptedAnswer":{"@type":"Answer","text":"Desenhamos e produzimos suportes próprios ECS Service de 22 a 110 polegadas, em versão Premium ou Lowcost: autónomos, de chão ou em videowall suspenso no teto."}},{"@type":"Question","name":"Há quanto tempo existe a ECS Service?","acceptedAnswer":{"@type":"Answer","text":"A ECS Service está no mercado desde 1977. São quase cinquenta anos de experiência em assistência técnica de eletrónica."}}]}</script>
   <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.min.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
@@ -118,16 +117,16 @@
             <line x1="62" y1="7" x2="62" y2="64"/>
             <line x1="80" y1="7" x2="80" y2="64"/>
           </svg>
-          <img class="part" data-part="board-base" src="assets/img/hero/board-base.webp" alt="" width="1400" height="612" decoding="async">
-          <img class="part" data-part="board-main" src="assets/img/hero/board-main.webp" alt="" width="1400" height="726" decoding="async">
-          <img class="part" data-part="board-io" src="assets/img/hero/board-io.webp" alt="" width="1400" height="561" decoding="async">
-          <img class="part" data-part="tuner-shield" src="assets/img/hero/tuner-shield.webp" alt="" width="900" height="809" decoding="async">
-          <img class="part" data-part="shield" src="assets/img/hero/shield.webp" alt="" width="900" height="566" decoding="async">
-          <img class="part" data-part="bracket" src="assets/img/hero/bracket.webp" alt="" width="900" height="438" decoding="async">
-          <img class="part" data-part="tuner" src="assets/img/hero/tuner.webp" alt="" width="900" height="745" decoding="async">
-          <img class="part" data-part="scart" src="assets/img/hero/scart.webp" alt="" width="900" height="754" decoding="async">
-          <img class="part" data-part="vga" src="assets/img/hero/vga.webp" alt="" width="900" height="638" decoding="async">
-          <img class="part" data-part="connectors" src="assets/img/hero/connectors.webp" alt="" width="900" height="669" decoding="async">
+          <img class="part" data-part="board-base" src="assets/img/hero/board-base-sm.webp" srcset="assets/img/hero/board-base-sm.webp 900w, assets/img/hero/board-base.webp 1400w" sizes="(max-width: 900px) 80vw, 740px" alt="" width="1400" height="612" decoding="async" fetchpriority="high">
+          <img class="part" data-part="board-main" src="assets/img/hero/board-main-sm.webp" srcset="assets/img/hero/board-main-sm.webp 900w, assets/img/hero/board-main.webp 1400w" sizes="(max-width: 900px) 80vw, 740px" alt="" width="1400" height="726" decoding="async" fetchpriority="high">
+          <img class="part" data-part="board-io" src="assets/img/hero/board-io-sm.webp" srcset="assets/img/hero/board-io-sm.webp 900w, assets/img/hero/board-io.webp 1400w" sizes="(max-width: 900px) 78vw, 720px" alt="" width="1400" height="561" decoding="async" fetchpriority="high">
+          <img class="part" data-part="tuner-shield" src="assets/img/hero/tuner-shield-sm.webp" srcset="assets/img/hero/tuner-shield-sm.webp 450w, assets/img/hero/tuner-shield.webp 900w" sizes="(max-width: 900px) 18vw, 170px" alt="" width="900" height="809" decoding="async">
+          <img class="part" data-part="shield" src="assets/img/hero/shield-sm.webp" srcset="assets/img/hero/shield-sm.webp 450w, assets/img/hero/shield.webp 900w" sizes="(max-width: 900px) 24vw, 220px" alt="" width="900" height="566" decoding="async">
+          <img class="part" data-part="bracket" src="assets/img/hero/bracket-sm.webp" srcset="assets/img/hero/bracket-sm.webp 450w, assets/img/hero/bracket.webp 900w" sizes="(max-width: 900px) 32vw, 300px" alt="" width="900" height="438" decoding="async">
+          <img class="part" data-part="tuner" src="assets/img/hero/tuner-sm.webp" srcset="assets/img/hero/tuner-sm.webp 450w, assets/img/hero/tuner.webp 900w" sizes="(max-width: 900px) 13vw, 120px" alt="" width="900" height="745" decoding="async">
+          <img class="part" data-part="scart" src="assets/img/hero/scart-sm.webp" srcset="assets/img/hero/scart-sm.webp 450w, assets/img/hero/scart.webp 900w" sizes="(max-width: 900px) 16vw, 150px" alt="" width="900" height="754" decoding="async">
+          <img class="part" data-part="vga" src="assets/img/hero/vga-sm.webp" srcset="assets/img/hero/vga-sm.webp 450w, assets/img/hero/vga.webp 900w" sizes="(max-width: 900px) 12vw, 110px" alt="" width="900" height="638" decoding="async">
+          <img class="part" data-part="connectors" src="assets/img/hero/connectors-sm.webp" srcset="assets/img/hero/connectors-sm.webp 450w, assets/img/hero/connectors.webp 900w" sizes="(max-width: 900px) 28vw, 260px" alt="" width="900" height="669" decoding="async">
           <span class="xlabel" data-spread="-7" style="left:82%;top:4%">Blindagens e fixações</span>
           <span class="xlabel" data-spread="-2" style="left:82%;top:30%">Placa de entradas e saídas</span>
           <span class="xlabel" data-spread="2" style="left:82%;top:52%">Processamento de sinal</span>
@@ -137,7 +136,7 @@
         <div class="xplode-intro">
           <div class="container">
             <div class="hero-content">
-              <div class="hero-badges reveal">
+              <div class="hero-badges">
                 <span class="chip"><span class="dot"></span>Assistência técnica · Amadora</span>
                 <span class="chip">Distribuidor oficial de peças</span>
               </div>
@@ -146,8 +145,8 @@
                 <span class="line"><span>eletrónica que</span></span>
                 <span class="line"><span class="grad-text">faz parte da sua vida.</span></span>
               </h1>
-              <p class="lead reveal" style="--d:.35s">Desde 1977 que a ECS Service repara televisores, monitores e equipamentos de vídeo e áudio até ao nível do componente, na nossa loja em Alfornelos, Amadora. Trabalhamos com rigor técnico, peças originais e orçamento transparente.</p>
-              <div class="hero-actions reveal" style="--d:.45s">
+              <p class="lead">Desde 1977 que a ECS Service repara televisores, monitores e equipamentos de vídeo e áudio até ao nível do componente, na nossa loja em Alfornelos, Amadora. Trabalhamos com rigor técnico, peças originais e orçamento transparente.</p>
+              <div class="hero-actions">
                 <a class="btn btn-primary" href="contactos.html#formulario">Pedir orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 <a class="btn btn-ghost" href="servicos.html">Ver serviços</a>
               </div>
@@ -388,11 +387,22 @@
 
   <button class="to-top" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-  <script src="assets/js/main.js?v=12" defer></script>
-  <script src="assets/js/xplode.js?v=13" defer></script>
+  <script src="assets/js/main.js?v=14" defer></script>
+  <script src="assets/js/xplode.js?v=14" defer></script>
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
-  <script type="module" src="assets/js/scene.js?v=12"></script>
+  <script>
+    /* Three.js só depois de a página aparecer: não atrasa o primeiro ecrã */
+    addEventListener("load", function () {
+      var go = function () {
+        var s = document.createElement("script");
+        s.type = "module";
+        s.src = "assets/js/scene.js?v=14";
+        document.body.appendChild(s);
+      };
+      "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200);
+    });
+  </script>
 </body>
 </html>
