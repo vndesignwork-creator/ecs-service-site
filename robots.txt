@@ -1,0 +1,24 @@
+# ECS Service — https://vndesignwork-creator.github.io/ecs-service-site/
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+# Assistentes e motores de IA (GEO): acesso permitido
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://vndesignwork-creator.github.io/ecs-service-site/sitemap.xml

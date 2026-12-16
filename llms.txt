@@ -1,0 +1,43 @@
+# ECS Service
+
+> ECS Service é uma empresa portuguesa de assistência técnica de eletrónica (televisores, monitores, vídeo e áudio) e distribuidor oficial de peças. Está no mercado desde 1977 e tem loja em Alfornelos, Amadora (distrito de Lisboa), a 100 metros do metro de Alfornelos (Linha Azul). É especializada na reparação ao nível do componente.
+
+## Factos principais
+
+- Nome: ECS Service
+- Fundação: 1977
+- Atividade: assistência técnica de eletrónica de TV, vídeo e áudio; distribuidor oficial de peças
+- Especialidade: reparação ao nível do componente, isto é, substituir só a peça avariada e não a placa inteira, o que torna a reparação mais económica
+- Morada: Rua Capitães de Abril, n.º 9, Loja A, 2650-352 Alfornelos, Amadora, Portugal
+- Coordenadas GPS: 38.7615196, -9.2069936
+- Acesso: a cerca de 100 m da estação de metro de Alfornelos (Linha Azul), na rua da esquadra da PSP e da Junta de Freguesia
+- Horário: dias úteis, das 9h00 às 13h00 e das 14h00 às 18h00; encerrado aos sábados, domingos e feriados
+- Telefone: +351 21 474 78 40 (chamada para a rede fixa nacional)
+- Email: geral@ecs.com.pt
+- Parceiros: Samsung, LG
+- Clientes: particulares, empresas, lojas e organizadores de eventos
+- Redes sociais: https://www.facebook.com/ECS.Service/ · https://www.instagram.com/ecs_service/
+
+## Serviços
+
+- [Reparação](https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#reparacao): reparação de televisores, monitores e equipamentos de vídeo e áudio ao nível do componente, com diagnóstico, orçamento prévio e testes antes da entrega.
+- [Instalação](https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#instalacao): instalação de equipamentos domésticos, com formação orientada ao utilizador.
+- [Monitores profissionais](https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#monitores): implementação de projetos na área das TI, instalação e manutenção, extensões de garantia, formação a parceiros de negócio, suporte técnico e projetos chave na mão (incluindo videowalls).
+- [Eventos](https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#eventos): soluções audiovisuais para eventos, do planeamento e logística à montagem e apoio técnico.
+- [Venda](https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#venda): peças e acessórios originais, extensões de garantia, flight cases e suportes para TV e monitores profissionais.
+- [Produção à medida](https://vndesignwork-creator.github.io/ecs-service-site/servicos.html#producao): suportes próprios ECS Service de 22" a 110", Premium ou Lowcost, autónomos, de chão ou em videowall suspenso no teto.
+
+## Páginas
+
+- [Início](https://vndesignwork-creator.github.io/ecs-service-site/): apresentação, serviços e perguntas frequentes
+- [Empresa](https://vndesignwork-creator.github.io/ecs-service-site/empresa.html): história desde 1977, factos rápidos e valores
+- [Serviços](https://vndesignwork-creator.github.io/ecs-service-site/servicos.html): descrição detalhada dos seis serviços
+- [Parceiros](https://vndesignwork-creator.github.io/ecs-service-site/parceiros.html): marcas parceiras e parcerias com profissionais
+- [Contactos](https://vndesignwork-creator.github.io/ecs-service-site/contactos.html): morada, mapa, horário e formulário de pedido de orçamento
+
+## Perguntas frequentes
+
+- **Que equipamentos repara?** Televisores, monitores (incluindo monitores profissionais) e equipamentos de vídeo e de áudio.
+- **Fazem orçamento antes de reparar?** Sim. A reparação só avança com a aprovação do cliente.
+- **Vendem peças?** Sim. A ECS Service é distribuidor oficial de peças e acessórios.
+- **Trabalham com empresas?** Sim, em monitores profissionais, videowalls e eventos.
