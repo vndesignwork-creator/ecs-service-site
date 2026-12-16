@@ -1734,3 +1734,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .footer-grid ul { gap: 12px; }
   .footer-grid li { overflow-wrap: anywhere; }
 }
+
+/* Números de telefone nunca partem a meio */
+a[href^="tel:"] { white-space: nowrap; }
